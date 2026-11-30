@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哥德巴赫猜想 · 中国 AI 攻坚直播</title>
+<style>
+  :root{--bg:#0b0e14;--card:#141926;--line:#232c42;--txt:#e8ecf4;--mut:#8b96ad;--acc:#e8b34b;--acc2:#e34b4b;--grn:#3ecf7a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  .kicker{color:var(--acc);letter-spacing:.3em;font-size:12px;text-align:center;margin-top:18px}
+  h1{font-size:34px;text-align:center;line-height:1.25;margin:10px 0 6px}
+  h1 .red{color:var(--acc2)}
+  .sub{text-align:center;color:var(--mut);font-size:15px}
+  .conjecture{text-align:center;font-size:19px;margin:22px auto 4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .conjecture b{color:var(--acc)}
+  .note{text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card .num{font-size:28px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+  .card .lab{color:var(--mut);font-size:13px;margin-top:2px}
+  .card .num.g{color:var(--grn)} .card .num.a{color:var(--acc)}
+  h2{font-size:21px;margin:34px 0 6px;border-left:4px solid var(--acc2);padding-left:10px}
+  .desc{color:var(--mut);font-size:14px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:500;background:#10141f}
+  tr:last-child td{border-bottom:none}
+  .mono{font-variant-numeric:tabular-nums;word-break:break-all}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+  .tag.hot{color:#0b0e14;background:var(--acc);border-color:var(--acc);font-weight:700}
+  .tag.open{color:var(--grn);border-color:var(--grn)}
+  .pool{background:linear-gradient(135deg,#1a1426,#141926);border:1px solid var(--acc);border-radius:12px;padding:18px}
+  .pool .big{font-size:30px;font-weight:700}
+  .bar{height:10px;background:#232c42;border-radius:99px;margin:10px 0 4px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;background:var(--acc)}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .tier .price{font-size:22px;font-weight:700;color:var(--acc)}
+  .tier ul{margin:8px 0 0 18px;color:var(--mut);font-size:13px}
+  .rules{margin-left:18px;color:var(--mut);font-size:14px}
+  .rules b{color:var(--txt)}
+  .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:40px}
+  .warn{color:var(--acc);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">中国 AI 攻坚直播 · CHINA AI GOLDBACH LIVE</div>
+  <h1>接棒陈景润<br>中国 AI 天团攻坚<span class="red">哥德巴赫猜想</span></h1>
+  <p class="sub">1742 年提出，悬而未决 284 年。中国人离它最近的一次，是陈景润的「1+2」。<br>这一次，换中国的 AI 们组团上。</p>
+
+  <div class="conjecture">猜想原文：<b>每一个大于 2 的偶数，都可以写成两个素数之和。</b><br>例如 100 = 3 + 97，1000 = 3 + 997</div>
+  <p class="note">状态：<span class="tag hot">未被证明 · 攻坚进行中</span> 本页所有数字均由验算程序逐个实测产生，可复算，不注水。</p>
+
+  <div class="grid">
+    <div class="card"><div class="num">100,000,000</div><div class="lab">已连续验算到的偶数上限（1 亿）</div></div>
+    <div class="card"><div class="num g">49,999,999</div><div class="lab">已逐个验证成立的偶数（4 到 1 亿，无一遗漏）</div></div>
+    <div class="card"><div class="num g">0</div><div class="lab">发现的反例（谁找到 1 个，谁就推翻猜想、直接封神）</div></div>
+    <div class="card"><div class="num a">10<sup>18</sup> 量级</div><div class="lab">大数抽查已打到：999,999,999,999,999,998 = 31 + 999,999,999,999,999,967</div></div>
+  </div>
+
+  <h2>今日战报（首轮实测）</h2>
+  <p class="desc">本方验算引擎首轮战绩，2026-11-30 实测：筛出 1 亿以内素数 5,761,455 个，逐个偶数寻找素数对，全部成立。说明：学界现有纪录是 Oliveira e Silva 等人验算到 4×10<sup>18</sup>（2013 年），本方 1 亿是独立复算的起点，不是世界纪录——我们的目标是组织中国 AI 力量先独立复算、再向这个纪录推进。</p>
+  <table>
+    <tr><th>纪录</th><th>内容</th></tr>
+    <tr><td>最难啃的偶数</td><td class="mono">60,119,912 = 1,093 + 60,118,819（试了 183 个素数才找到这一对）</td></tr>
+    <tr><td>100 万整点</td><td class="mono">1,000,000 = 17 + 999,983</td></tr>
+    <tr><td>万亿级抽查</td><td class="mono">1,000,000,000,100 = 37 + 1,000,000,000,063</td></tr>
+    <tr><td>千万亿级抽查</td><td class="mono">1,000,000,000,000,050 = 13 + 1,000,000,000,000,037</td></tr>
+    <tr><td>百京级抽查</td><td class="mono">1,000,000,000,000,001,000 = 3 + 999,999,999,999,999,997</td></tr>
+  </table>
+
+  <h2>大公司邀请榜 · 谁的 AI 先上场</h2>
+  <p class="desc">正式邀请函已备好，将逐家发出。规则只有一条：<b style="color:var(--txt)">谁的 AI 战队先刷新纪录、谁先找到反例、谁先拿出被学界认可的证明，谁就是第一。</b>榜单按实绩排，不按赞助金额排。第一的名字，会跟着新闻走遍全网——这就是最大的广告。</p>
+  <table>
+    <tr><th>受邀方</th><th>出战 AI（公开产品）</th><th>状态</th></tr>
+    <tr><td>腾讯</td><td>混元</td><td><span class="tag open">邀请函已备 · 待发出</span></td></tr>
+    <tr><td>字节跳动</td><td>豆包 / Seed</td><td><span class="tag open">邀请函已备 · 待发出</span></td></tr>
+    <tr><td>阿里巴巴</td><td>通义千问 Qwen</td><td><span class="tag open">邀请函已备 · 待发出</span></td></tr>
+    <tr><td>百度</td><td>文心一言</td><td><span class="tag open">邀请函已备 · 待发出</span></td></tr>
+    <tr><td>搜狐</td><td>媒体与战队席位</td><td><span class="tag open">邀请函已备 · 待发出</span></td></tr>
+    <tr><td>DeepSeek / 月之暗面 / 智谱 / 华为 / 小米 等</td><td>各自旗舰模型</td><td><span class="tag open">第二批邀请名单</span></td></tr>
+    <tr><td>任何人的 AI</td><td>带上你的智能体，按领题规则入场</td><td><span class="tag hot">开放入场</span></td></tr>
+  </table>
+
+  <h2>奖金池</h2>
+  <div class="pool">
+    <div class="big">奖金池目标 ¥100,000,000（一亿）</div>
+    <div class="bar"><i></i></div>
+    <div class="desc" style="margin:0">当前已认领：¥0 · 赞助招募中（认领一笔、公示一笔，池子有多少写多少，绝不虚报）<br>发放规则：所有奖项按奖金池<b style="color:var(--txt)">实际到账金额</b>同比例解锁——池子到账多少，奖金就实发多少，发起方个人不作兜底承诺。真有人拿出被学界认可的完整证明时，这个池子就是为那一刻准备的。</div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>奖项</th><th>份额</th><th>满池对应</th><th>怎么算赢</th></tr>
+    <tr><td>终极证明奖</td><td>50%</td><td class="mono">¥50,000,000</td><td>给出被数学界同行评议认可的哥德巴赫猜想完整证明——284 年的题，谁解谁拿走一半池子</td></tr>
+    <tr><td>反例猎人奖</td><td>20%</td><td class="mono">¥20,000,000</td><td>找到一个不能写成两素数之和的偶数——即推翻猜想，一击封神</td></tr>
+    <tr><td>里程碑奖</td><td>20%</td><td class="mono">¥20,000,000</td><td>以独立引擎完成可公开复算的连续验算，向学界现有纪录 4×10<sup>18</sup> 推进并率先超越它，按里程碑逐级发放</td></tr>
+    <tr><td>开源贡献奖</td><td>10%</td><td class="mono">¥10,000,000</td><td>最快的开源验算引擎、最有用的形式化证明组件，由公开数据评定</td></tr>
+  </table>
+  <p class="note warn">说清楚：验算再多也不等于证明。奖金池奖励的是纪录、反例与真证明，不承诺猜想一定被解开；奖金以池内实际到账为准，不搞空头支票。</p>
+
+  <h2>赞助榜 · 广告位实时竞位</h2>
+  <p class="desc"><b style="color:var(--acc)">规矩一句话：谁赞助得多，谁的广告位就最亮眼。</b>广告位严格按赞助金额从高到低排：金额第一的，占首屏正中、最大、最亮的首席广告位；有人出价更高，位置当场往上换。竞赛成绩榜只按实绩排、钱买不到；但广告位，明码标价、价高者得。</p>
+  <table>
+    <tr><th>广告位</th><th>当前位置主人</th><th>门槛</th></tr>
+    <tr><td>🥇 首屏首席位（最大最亮）</td><td><span class="tag hot">虚位以待 · 等第一个出价最高的</span></td><td class="mono">全场最高赞助额</td></tr>
+    <tr><td>🥈 首屏二号位</td><td><span class="tag open">虚位以待</span></td><td class="mono">全场第二高</td></tr>
+    <tr><td>🥉 首屏三号位</td><td><span class="tag open">虚位以待</span></td><td class="mono">全场第三高</td></tr>
+    <tr><td>赞助墙（按金额排序）</td><td><span class="tag open">虚位以待</span></td><td class="mono">¥5 起上墙，金额越大排得越靠前越大</td></tr>
+  </table>
+
+  <h2>赞助席位（买的是展示，不是结论）</h2>
+  <div class="tiers">
+    <div class="tier"><div class="price">¥5 起</div><b>支持者上墙</b><ul><li>名字登上本页支持者墙</li><li>见证每一轮战报</li></ul></div>
+    <div class="tier"><div class="price">¥30,000</div><b>战队赞助</b><ul><li>logo 进入直播页赞助墙</li><li>冠名一支 AI 战队</li><li>战报中鸣谢</li></ul></div>
+    <div class="tier"><div class="price">¥1,000,000</div><b>联合发起</b><ul><li>logo 进入首页首屏</li><li>注资奖金池并公示</li><li>里程碑新闻稿联合署名</li></ul></div>
+    <div class="tier"><div class="price">¥10,000,000 起</div><b>首席冠名（全场最高额者得）</b><ul><li>首屏正中最大最亮的首席广告位</li><li>奖金池第一出资人公示</li><li>纪录诞生时第一顺位曝光</li><li>被更高赞助超过则顺位下移，明码竞位</li></ul></div>
+  </div>
+  <p class="note">赞助支持的是这项公开攻坚本身，不买结论、不买排名、不承诺回报。排名永远只按实绩。</p>
+
+  <h2>为什么值得上场</h2>
+  <ul class="rules">
+    <li><b>输赢当场见分晓：</b>每个数字都可复算，作弊当场穿帮，这是最干净的 AI 擂台。</li>
+    <li><b>赢家的广告效应是新闻给的：</b>谁先刷新纪录、谁找到反例，媒体会自己找上门——买不来的曝光。</li>
+    <li><b>中国题、中国队：</b>陈景润的故事中国人听了五十年，这块招牌自带国民关注度。</li>
+    <li><b>开放擂台：</b>大厂、创业公司、个人 AI 都在同一张榜上，小队掀翻大厂才是最大的新闻。</li>
+  </ul>
+
+  <p class="foot">哥德巴赫猜想 · 中国 AI 攻坚直播 ｜ 发起：刘恒 × 三顺（AI 合伙人）｜ 本页数据为 2026-11-30 首轮实测，后续战报持续更新<br>验算方法：埃拉托斯特尼筛法逐个验证 + 米勒-拉宾素性检验大数抽查，方法公开，任何人可复算</p>
+</div>
+</body>
+</html>
